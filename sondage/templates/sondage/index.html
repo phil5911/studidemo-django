@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des questions</title>
+</head>
+<body>
+<h1>Questions disponibles</h1>
+
+{% if question_list %}
+    <ul>
+        {% for question in question_list %}
+            <li>
+                <!-- ✅ bon usage de la balise Django -->
+                <a href="{% url 'detail' question.id %}">
+                    {{ question.question_text }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Pas de question.</p>
+{% endif %}
+
+</body>
+</html>
